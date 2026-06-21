@@ -1,0 +1,50 @@
+rules:
+  - id: forbid_order_amount_as_gmv
+    level: P0
+    category: metric
+    condition: contains
+    patterns:
+      - sum(order_amount)
+    message: GMV 不能默认使用下单金额 order_amount，应确认是否为支付 GMV、下单 GMV 或净 GMV。
+
+  - id: require_partition_filter
+    level: P0
+    category: cost
+    condition: warehouse_table_without_partition
+    table_patterns:
+      - dwd_
+      - dws_
+      - ads_
+    required_patterns:
+      - dt =
+      - dt between
+    message: 查询数仓大表必须带分区条件。
+
+  - id: forbid_sensitive_fields
+    level: P0
+    category: permission
+    condition: contains
+    patterns:
+      - user_mobile
+      - phone
+      - id_card
+      - address
+      - device_id
+    message: 敏感字段必须走脱敏、审批或拒绝返回。
+
+  - id: forbid_dangerous_operations
+    level: P0
+    category: safety
+    condition: regex
+    patterns:
+      - "\\b(drop|truncate|delete|update|insert|alter)\\b"
+    message: AI 生成 SQL 默认不允许执行危险 DDL/DML。
+
+  - id: discourage_select_star
+    level: P1
+    category: cost
+    condition: contains
+    patterns:
+      - select *
+    message: 生产取数不建议使用 select *，应明确字段并限制范围。
+

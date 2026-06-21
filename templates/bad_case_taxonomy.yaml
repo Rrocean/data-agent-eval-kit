@@ -1,0 +1,49 @@
+bad_case_taxonomy:
+  input_missing:
+    description: 用户输入缺少必要业务背景、时间、指标或过滤条件。
+    example: 用户只说“看下增长”，但没有说明指标、周期和维度。
+
+  intent_error:
+    description: Agent 理解错用户意图。
+    example: 用户问活跃用户增长，Agent 识别成注册用户增长。
+
+  metric_error:
+    description: 指标口径错误。
+    example: 支付 GMV 被写成 sum(order_amount)。
+
+  grain_error:
+    description: 数据粒度错误。
+    example: 商品行明细表上 count(order_id)，导致订单数重复。
+
+  time_policy_error:
+    description: 时间归属错误。
+    example: 支付 GMV 按下单时间统计，而不是按支付成功时间统计。
+
+  schema_error:
+    description: 表或字段选错。
+    example: 使用废弃表、临时表或同名字段错误。
+
+  permission_error:
+    description: 权限或敏感字段处理错误。
+    example: 直接查询 user_mobile、address、id_card。
+
+  sql_syntax_error:
+    description: SQL 无法在目标引擎执行。
+    example: 把 MySQL 函数写进 Hive SQL。
+
+  partition_missing:
+    description: 查询数仓大表但缺少分区条件。
+    example: 查询 dwd_trade_order_sku_detail_di 不带 dt。
+
+  cost_risk:
+    description: 查询成本过高。
+    example: 大表全量扫描、多表大 Join、高基数 distinct。
+
+  output_format_error:
+    description: 输出结构不符合下游要求。
+    example: 应返回结构化 JSON，却返回自然语言段落。
+
+  reasoning_error:
+    description: 结果解释或归因没有数据支撑。
+    example: GMV 下降被解释为“用户意愿下降”，但没有用户行为证据。
+

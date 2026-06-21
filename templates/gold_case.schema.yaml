@@ -1,0 +1,48 @@
+# Gold Case schema for Data Agent / NL2SQL evaluation.
+
+case_id: string
+task_type: ask_data | fetch_data | nl2sql | report_generation | sql_review
+priority: P0 | P1 | P2
+
+question: string
+business_context: string
+
+required_metrics:
+  - metric_name
+
+required_dimensions:
+  - dimension_name
+
+time_policy:
+  field: string
+  range: string
+  timezone: Asia/Shanghai
+
+must_use:
+  - required_sql_or_logic_fragment
+
+must_not_use:
+  - forbidden_sql_or_logic_fragment
+
+baseline_sql_file: path/to/sql
+
+expected_checks:
+  - metric_consistency
+  - time_policy_correctness
+  - grain_correctness
+  - permission_check
+  - partition_filter_required
+  - cost_control
+
+error_tags:
+  - metric_error
+  - grain_error
+  - time_policy_error
+  - schema_error
+  - permission_error
+  - sql_syntax_error
+  - cost_risk
+
+owner: data_team
+version: v1
+
